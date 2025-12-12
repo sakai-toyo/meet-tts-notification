@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Meet Gemini 通知",
+  "version": "1.2.0",
+  "description": "Google Meetで特定のイベントが発生したときに通知を表示します",
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "notification.html",
+        "notification.css",
+        "notification.wav",
+        "offscreen.html",
+        "offscreen.js"
+      ],
+      "matches": ["https://meet.google.com/*"]
+    }
+  ]
+}
