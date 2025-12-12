@@ -45,10 +45,20 @@ function injectNotificationElement() {
       wrapper.innerHTML = html;
       document.body.appendChild(wrapper);
 
-      // 10秒後に通知を削除
-      setTimeout(() => {
+      const closeButton = wrapper.querySelector('#close-notification');
+      let timeoutId;
+
+      const removeNotification = () => {
         wrapper.remove();
-      }, 10000);
+        clearTimeout(timeoutId); // タイマーをクリア
+      };
+
+      if (closeButton) {
+        closeButton.addEventListener('click', removeNotification);
+      }
+
+      // 60秒後に通知を削除（閉じるボタンが押されなければ）
+      timeoutId = setTimeout(removeNotification, 60000);
     })
     .catch(error => {
       console.error('Error fetching notification.html:', error);
